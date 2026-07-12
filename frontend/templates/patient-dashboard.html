@@ -1,0 +1,214 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Patient Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+</head>
+
+<body class="dashboard-body">
+
+<header class="dashboard-header">
+
+    <a href="/" class="brand">
+        <div class="brand-icon">✚</div>
+
+        <div>
+            <strong>SmartHospital</strong>
+            <small>Patient Portal</small>
+        </div>
+    </a>
+
+    <div class="header-user">
+        <span>
+            Welcome,
+            <strong id="patientName">
+                Patient
+            </strong>
+        </span>
+
+        <button
+            class="logout-button"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+    </div>
+
+</header>
+
+
+<main class="dashboard-container">
+
+    <section class="dashboard-welcome">
+
+        <div>
+            <span class="section-label">
+                PATIENT DASHBOARD
+            </span>
+
+            <h1>
+                Your healthcare,
+                all in one place.
+            </h1>
+
+            <p>
+                Book appointments and track your
+                hospital queue in real time.
+            </p>
+        </div>
+
+    </section>
+
+
+    <div class="dashboard-grid">
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+                <div>
+                    <span>📅</span>
+                    <h3>Book Appointment</h3>
+                </div>
+            </div>
+
+
+            <form id="appointmentForm">
+
+                <div class="form-group">
+                    <label>Select Doctor</label>
+
+                    <select
+                        id="doctorSelect"
+                        required
+                    ></select>
+                </div>
+
+
+                <div class="form-row">
+
+                    <div class="form-group">
+                        <label>Date</label>
+
+                        <input
+                            id="appointmentDate"
+                            type="date"
+                            required
+                        >
+                    </div>
+
+
+                    <div class="form-group">
+                        <label>Time</label>
+
+                        <input
+                            id="appointmentTime"
+                            type="time"
+                            required
+                        >
+                    </div>
+
+                </div>
+
+
+                <div class="form-group">
+                    <label>
+                        Reason for Visit
+                    </label>
+
+                    <textarea
+                        id="appointmentReason"
+                        rows="4"
+                        required
+                    ></textarea>
+                </div>
+
+
+                <button
+                    class="form-button"
+                    type="submit"
+                >
+                    Book Appointment
+                </button>
+
+            </form>
+
+        </section>
+
+
+        <section class="dashboard-card queue-card">
+
+            <div class="card-heading">
+                <div>
+                    <span>📍</span>
+                    <h3>Live Queue Status</h3>
+                </div>
+
+                <span class="live-indicator">
+                    ● LIVE
+                </span>
+            </div>
+
+            <div id="queueStatus">
+                Loading queue...
+            </div>
+
+        </section>
+
+    </div>
+
+
+    <div class="dashboard-grid">
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+                <div>
+                    <span>🩺</span>
+                    <h3>My Appointments</h3>
+                </div>
+            </div>
+
+            <div id="appointmentsList">
+                Loading...
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+                <div>
+                    <span>🔔</span>
+                    <h3>Notifications</h3>
+                </div>
+            </div>
+
+            <div id="notificationList">
+                Loading...
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<script src="{% static 'js/api.js' %}"></script>
+<script src="{% static 'js/patient.js' %}"></script>
+
+</body>
+</html>

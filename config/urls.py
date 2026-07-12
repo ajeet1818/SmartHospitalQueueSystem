@@ -16,7 +16,15 @@ Including another URLconf
 """
 from django.contrib import admin
 from django.urls import path, include
-from .views import home
+from .views import (
+    home,
+    login_page,
+    register_page,
+    patient_dashboard,
+    doctor_dashboard,
+    receptionist_dashboard,
+    admin_dashboard,
+)
 
 
 
@@ -30,4 +38,11 @@ urlpatterns = [
     path("api/queue/",include("queue_management.urls")),
     path("api/notifications/",include("notifications.urls")),
     path("api/analytics/",include("analytics.urls")),
-]
+    path("", home, name="home"),
+    path("login/", login_page, name="login-page"),
+    path("register/", register_page, name="register-page"),
+    path("patient-dashboard/", patient_dashboard, name="patient-dashboard"),
+    path("doctor-dashboard/", doctor_dashboard, name="doctor-dashboard"),
+    path("receptionist-dashboard/", receptionist_dashboard, name="receptionist-dashboard"),
+    path("hospital-admin-dashboard/", admin_dashboard, name="admin-dashboard"),
+    ]

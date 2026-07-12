@@ -1,0 +1,375 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>
+        Smart Hospital Queue Management
+    </title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+</head>
+
+<body>
+
+<nav class="navbar">
+
+    <a href="/" class="brand">
+        <div class="brand-icon">✚</div>
+
+        <div>
+            <strong>SmartHospital</strong>
+            <small>Digital Healthcare</small>
+        </div>
+    </a>
+
+    <div class="nav-links">
+        <a href="#home">Home</a>
+        <a href="#services">Services</a>
+        <a href="#technology">Technology</a>
+        <a href="/login/">Login</a>
+
+        <a
+            href="/register/"
+            class="nav-primary"
+        >
+            Get Started
+        </a>
+    </div>
+
+</nav>
+
+
+<section
+    class="hero-section"
+    id="home"
+>
+
+    <div class="hero-slide slide-one active"></div>
+    <div class="hero-slide slide-two"></div>
+    <div class="hero-slide slide-three"></div>
+
+    <div class="hero-overlay"></div>
+
+    <div class="hero-container">
+
+        <div class="hero-content">
+
+            <div class="hero-badge">
+                ● SMARTER HEALTHCARE
+            </div>
+
+            <h1>
+                Healthcare without
+                <span>the waiting.</span>
+            </h1>
+
+            <p>
+                A modern hospital queue management
+                platform combining intelligent
+                scheduling, real-time queue tracking,
+                AI-assisted triage and instant
+                patient notifications.
+            </p>
+
+            <div class="hero-actions">
+
+                <a
+                    href="/register/"
+                    class="primary-button"
+                >
+                    Book an Appointment →
+                </a>
+
+                <a
+                    href="/login/"
+                    class="glass-button"
+                >
+                    Access Dashboard
+                </a>
+
+            </div>
+
+            <div class="hero-trust">
+
+                <div>
+                    <strong>Real-Time</strong>
+                    <span>Queue Tracking</span>
+                </div>
+
+                <div>
+                    <strong>AI Assisted</strong>
+                    <span>Smart Triage</span>
+                </div>
+
+                <div>
+                    <strong>24/7</strong>
+                    <span>Digital Access</span>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="floating-queue-card">
+
+            <div class="live-header">
+                <span class="live-dot"></span>
+                LIVE QUEUE
+            </div>
+
+            <h3>
+                Your visit,
+                intelligently managed
+            </h3>
+
+            <div class="demo-token">
+                <small>Your Token</small>
+                <strong>A-024</strong>
+            </div>
+
+            <div class="demo-grid">
+
+                <div>
+                    <strong>3</strong>
+                    <span>Patients Ahead</span>
+                </div>
+
+                <div>
+                    <strong>~30 min</strong>
+                    <span>Estimated Wait</span>
+                </div>
+
+            </div>
+
+            <div class="progress-line">
+                <span></span>
+            </div>
+
+            <p class="live-text">
+                ● Live updates enabled
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<section
+    class="stats-strip reveal"
+>
+
+    <div>
+        <strong>35%</strong>
+        <span>Reduced Waiting Time</span>
+    </div>
+
+    <div>
+        <strong>Real-Time</strong>
+        <span>Queue Visibility</span>
+    </div>
+
+    <div>
+        <strong>AI</strong>
+        <span>Assisted Triage</span>
+    </div>
+
+    <div>
+        <strong>Secure</strong>
+        <span>Role-Based Access</span>
+    </div>
+
+</section>
+
+
+<section
+    class="section"
+    id="services"
+>
+
+    <div class="section-heading reveal">
+        <span>OUR PLATFORM</span>
+
+        <h2>
+            Everything needed for a
+            smarter hospital experience
+        </h2>
+
+        <p>
+            Designed for patients, doctors,
+            receptionists and hospital administrators.
+        </p>
+    </div>
+
+
+    <div class="feature-grid">
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">📅</div>
+            <h3>Digital Appointments</h3>
+            <p>
+                Book and manage doctor appointments
+                through a fast digital workflow.
+            </p>
+        </article>
+
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">⚡</div>
+            <h3>Priority Queue</h3>
+            <p>
+                Smart priority handling ensures urgent
+                patients receive appropriate attention.
+            </p>
+        </article>
+
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">📍</div>
+            <h3>Live Queue Tracking</h3>
+            <p>
+                Patients can track token number,
+                queue position and estimated waiting time.
+            </p>
+        </article>
+
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">🤖</div>
+            <h3>AI-Assisted Triage</h3>
+            <p>
+                AI decision support helps staff review
+                patient urgency and recommended departments.
+            </p>
+        </article>
+
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">💬</div>
+            <h3>Smart Notifications</h3>
+            <p>
+                Appointment and queue updates through
+                SMS and WhatsApp background services.
+            </p>
+        </article>
+
+
+        <article class="feature-card reveal">
+            <div class="feature-icon">📊</div>
+            <h3>Hospital Analytics</h3>
+            <p>
+                Operational insights for appointments,
+                queues and hospital performance.
+            </p>
+        </article>
+
+    </div>
+
+</section>
+
+
+<section
+    class="technology-section"
+    id="technology"
+>
+
+    <div class="technology-content reveal">
+
+        <span class="section-label">
+            BUILT FOR MODERN HEALTHCARE
+        </span>
+
+        <h2>
+            Intelligent technology.
+            Human-centered care.
+        </h2>
+
+        <p>
+            The platform combines secure REST APIs,
+            Redis caching, background task processing,
+            real-time WebSocket updates and AI-assisted
+            decision support.
+        </p>
+
+        <div class="tech-list">
+
+            <div>✓ Real-time WebSocket queue updates</div>
+            <div>✓ Redis-powered performance</div>
+            <div>✓ Background notifications with Celery</div>
+            <div>✓ Secure JWT authentication</div>
+            <div>✓ Role-based access control</div>
+            <div>✓ AI-assisted medical triage support</div>
+
+        </div>
+
+    </div>
+
+
+    <div class="technology-visual reveal">
+
+        <div class="pulse-circle">
+            <div class="pulse-inner">
+                ✚
+            </div>
+        </div>
+
+    </div>
+
+</section>
+
+
+<section class="cta-section reveal">
+
+    <h2>
+        Ready for a smarter hospital experience?
+    </h2>
+
+    <p>
+        Create your account and manage your
+        healthcare journey digitally.
+    </p>
+
+    <a
+        href="/register/"
+        class="primary-button"
+    >
+        Create Free Account →
+    </a>
+
+</section>
+
+
+<footer class="footer">
+
+    <div>
+        <strong>✚ SmartHospital</strong>
+        <p>
+            Intelligent hospital queue management.
+        </p>
+    </div>
+
+    <p>
+        © 2026 Smart Hospital Queue Management System
+    </p>
+
+</footer>
+
+
+<script
+    src="{% static 'js/main.js' %}"
+></script>
+
+</body>
+</html>

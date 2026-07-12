@@ -1,11 +1,29 @@
-from rest_framework.response import Response
-from rest_framework.decorators import api_view
+from django.shortcuts import render
 
 
-@api_view(["GET"])
 def home(request):
-    return Response({
-        "project": "Smart Hospital Queue Management System",
-        "status": "Backend API is running",
-        "version": "1.0.0"
-    })
+    return render(request, "index.html")
+
+
+def login_page(request):
+    return render(request, "login.html")
+
+
+def register_page(request):
+    return render(request, "register.html")
+
+
+def patient_dashboard(request):
+    return render(request, "patient-dashboard.html")
+
+
+def doctor_dashboard(request):
+    return render(request, "doctor-dashboard.html")
+
+
+def receptionist_dashboard(request):
+    return render(request, "receptionist-dashboard.html")
+
+
+def admin_dashboard(request):
+    return render(request, "admin-dashboard.html")

@@ -1,5 +1,6 @@
 from django.db.models import Avg
 from django.utils import timezone
+from django.core.cache import cache
 
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -13,6 +14,12 @@ class HospitalDashboardView(APIView):
     permission_classes = [IsAdmin]
 
     def get(self, request):
+        cache_key = "hospital_dashboard"
+
+        cached_data = cache.get(cache_key)
+
+        if cached_data is not None:
+            return Response(cached_data)
         today = timezone.localdate()
 
         total_appointments = Appointment.objects.count()
@@ -43,11 +50,15 @@ class HospitalDashboardView(APIView):
             average=Avg("waiting_time")
         )["average"]
 
-        return Response({
+        data = {
             "total_appointments": total_appointments,
             "today_appointments": today_appointments,
             "completed_appointments": completed_appointments,
             "waiting_patients": waiting_patients,
             "emergency_patients": emergency_patients,
             "average_waiting_time": average_waiting_time,
-        })
+        }
+
+        cache.set(cache_key, data, timeout=60)
+
+        return Response(data)

@@ -8,6 +8,7 @@ from .views import (
     CompleteConsultationView,
     UpdateQueuePriorityView,
     ReceptionistQueueView,
+    AITriageView,
 )
 
 urlpatterns = [
@@ -42,4 +43,5 @@ urlpatterns = [
     ),
     path("receptionist/", ReceptionistQueueView.as_view(), name="receptionist-queue"),
     path("<int:pk>/priority/", UpdateQueuePriorityView.as_view(), name="update-queue-priority"),
+    path("<int:pk>/ai-triage/", AITriageView.as_view(), name="ai-triage"),
 ]

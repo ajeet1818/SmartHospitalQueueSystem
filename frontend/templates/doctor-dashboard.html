@@ -1,0 +1,138 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Doctor Dashboard</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+</head>
+
+<body class="dashboard-body">
+
+<header class="dashboard-header">
+
+    <a href="/" class="brand">
+        <div class="brand-icon">✚</div>
+
+        <div>
+            <strong>SmartHospital</strong>
+            <small>Doctor Portal</small>
+        </div>
+    </a>
+
+    <div class="header-user">
+        <strong id="doctorName">
+            Doctor
+        </strong>
+
+        <button
+            class="logout-button"
+            onclick="logout()"
+        >
+            Logout
+        </button>
+    </div>
+
+</header>
+
+
+<main class="dashboard-container">
+
+    <section class="dashboard-welcome">
+
+        <div>
+            <span class="section-label">
+                DOCTOR DASHBOARD
+            </span>
+
+            <h1>
+                Patient queue overview
+            </h1>
+
+            <p>
+                Manage your live consultation queue
+                and today's appointments.
+            </p>
+        </div>
+
+
+        <button
+            class="primary-button button-reset"
+            onclick="callNextPatient()"
+        >
+            Call Next Patient
+        </button>
+
+    </section>
+
+
+    <div class="metric-grid">
+
+        <div class="metric-card">
+            <span>Patients Waiting</span>
+            <strong id="waitingCount">0</strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Queue Status</span>
+            <strong class="green-text">
+                LIVE
+            </strong>
+        </div>
+
+    </div>
+
+
+    <div class="dashboard-grid">
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+                <div>
+                    <span>⚡</span>
+                    <h3>Live Patient Queue</h3>
+                </div>
+            </div>
+
+            <div id="doctorQueue">
+                Loading...
+            </div>
+
+        </section>
+
+
+        <section class="dashboard-card">
+
+            <div class="card-heading">
+                <div>
+                    <span>📅</span>
+                    <h3>Appointments</h3>
+                </div>
+            </div>
+
+            <div id="doctorAppointments">
+                Loading...
+            </div>
+
+        </section>
+
+    </div>
+
+</main>
+
+
+<script src="{% static 'js/api.js' %}"></script>
+<script src="{% static 'js/doctor.js' %}"></script>
+
+</body>
+</html>

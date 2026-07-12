@@ -1,0 +1,118 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
+
+    <title>Hospital Analytics</title>
+
+    <link
+        rel="stylesheet"
+        href="{% static 'css/style.css' %}"
+    >
+</head>
+
+<body class="dashboard-body">
+
+<header class="dashboard-header">
+
+    <a href="/" class="brand">
+        <div class="brand-icon">✚</div>
+
+        <div>
+            <strong>SmartHospital</strong>
+            <small>Administration</small>
+        </div>
+    </a>
+
+    <button
+        class="logout-button"
+        onclick="logout()"
+    >
+        Logout
+    </button>
+
+</header>
+
+
+<main class="dashboard-container">
+
+    <section class="dashboard-welcome">
+
+        <div>
+            <span class="section-label">
+                HOSPITAL ANALYTICS
+            </span>
+
+            <h1>
+                Operational overview
+            </h1>
+
+            <p>
+                Real-time hospital appointment
+                and queue performance.
+            </p>
+        </div>
+
+    </section>
+
+
+    <div class="analytics-grid">
+
+        <div class="metric-card">
+            <span>Total Appointments</span>
+            <strong id="totalAppointments">
+                0
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Today's Appointments</span>
+            <strong id="todayAppointments">
+                0
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Completed</span>
+            <strong id="completedAppointments">
+                0
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Waiting Patients</span>
+            <strong id="waitingPatients">
+                0
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Emergency Patients</span>
+            <strong id="emergencyPatients">
+                0
+            </strong>
+        </div>
+
+        <div class="metric-card">
+            <span>Average Wait</span>
+            <strong id="averageWait">
+                0
+            </strong>
+        </div>
+
+    </div>
+
+</main>
+
+
+<script src="{% static 'js/api.js' %}"></script>
+<script src="{% static 'js/admin.js' %}"></script>
+
+</body>
+</html>

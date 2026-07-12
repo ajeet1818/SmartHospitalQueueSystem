@@ -5,6 +5,7 @@ from .serializers import AppointmentSerializer
 from accounts.permissions import IsPatient, IsDoctor
 from notifications.models import Notification
 from notifications.services import create_notification
+from notifications.tasks import send_patient_message
 
 
 class BookAppointmentView(generics.CreateAPIView):
@@ -28,7 +29,18 @@ class BookAppointmentView(generics.CreateAPIView):
                 f"{appointment.appointment_time}."
             )
         )
+        if appointment.patient.phone_number:
+            message = (
+                f"Appointment booked successfully. "
+                f"Doctor: {appointment.doctor.username}, "
+                f"Date: {appointment.appointment_date}, "
+                f"Time: {appointment.appointment_time}."
+            )
 
+            send_patient_message.delay(
+                appointment.patient.phone_number,
+                message
+            )
 
 class MyAppointmentsView(generics.ListAPIView):
     serializer_class = AppointmentSerializer
